@@ -1,12 +1,12 @@
-# Belleq Local
+# DRSim
 
 **A reproducible laboratory for distributed knowledge retrieval, network
 measurement and empirical simulation.**
 
-[![Tests](https://github.com/sstprk/belleq-local/actions/workflows/ci.yml/badge.svg)](https://github.com/sstprk/belleq-local/actions/workflows/ci.yml)
+[![Tests](https://github.com/sstprk/drsim/actions/workflows/ci.yml/badge.svg)](https://github.com/sstprk/drsim/actions/workflows/ci.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Belleq Local searches independent document collections over HTTP, combines the
+DRSim searches independent document collections over HTTP, combines the
 retrieved passages and optionally asks a local Qwen model to answer from them.
 The accompanying simulator estimates latency and captured traffic from recorded
 experiments and exposes a simple English web interface.
@@ -41,8 +41,8 @@ Use **Python 3.12**. Internet is needed once to install packages; inference then
 works offline. Commands below are for macOS/Linux and run from a source checkout.
 
 ```bash
-git clone https://github.com/sstprk/belleq-local.git
-cd belleq-local
+git clone https://github.com/sstprk/drsim.git
+cd drsim
 git checkout v0.2.0
 cd simulator
 python3.12 -m venv .venv
@@ -135,8 +135,8 @@ After those prerequisites, on **each** mini:
 ```bash
 brew install python@3.12 uv colima docker docker-compose
 colima start --cpu 2 --memory 2 --disk 20
-git clone https://github.com/sstprk/belleq-local.git
-cd belleq-local
+git clone https://github.com/sstprk/drsim.git
+cd drsim
 git checkout v0.2.0
 uv sync --frozen --no-dev --python /opt/homebrew/bin/python3.12
 # Replace mini-2 with this computer's ID.
