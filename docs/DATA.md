@@ -95,7 +95,7 @@ not 3,000 independent physical experiments.
 ## Licenses and third-party materials
 
 The repository's original software and research metadata are released under
-[MIT](../LICENSE). Original book texts and quotations retain their own terms;
+[MIT](../LICENSE.txt). Original book texts and quotations retain their own terms;
 we do not claim them as newly MIT-licensed works. Source URLs are in the corpus
 manifest and downloaded originals retain their Project Gutenberg notices.
 Consult those notices and the source terms when redistributing the texts.

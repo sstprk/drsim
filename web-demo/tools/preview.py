@@ -18,7 +18,11 @@ class PreviewHandler(entry.handler):
         files = {'/': ('index.html', 'text/html; charset=utf-8'),
                  '/index.html': ('index.html', 'text/html; charset=utf-8'),
                  '/app.js': ('app.js', 'application/javascript; charset=utf-8'),
-                 '/style.css': ('style.css', 'text/css; charset=utf-8')}
+                 '/style.css': ('style.css', 'text/css; charset=utf-8'),
+                 '/recorded-example.html': ('recorded-example.html', 'text/html; charset=utf-8'),
+                 '/recorded-example.css': ('recorded-example.css', 'text/css; charset=utf-8'),
+                 '/recorded-example.js': ('recorded-example.js', 'text/javascript; charset=utf-8'),
+                 '/recorded-example.json': ('recorded-example.json', 'application/json; charset=utf-8')}
         target = files.get(urlsplit(self.path).path)
         if not target:
             return self.reply(404, {'error': 'Unknown resource'})

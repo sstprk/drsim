@@ -1,10 +1,14 @@
 "use strict";
 const $ = id => document.getElementById(id);
+const selected = name => document.querySelector(`input[name="${name}"]:checked`).value;
+const choose = (name, value) => { document.querySelector(`input[name="${name}"][value="${value}"]`).checked = true; };
+const count = value => new Intl.NumberFormat("en-US", {maximumFractionDigits: 2}).format(value);
+document.body.classList.toggle("paper-view", new URLSearchParams(location.search).get("paper") === "1");
 const names = {
-  broadcast: "Search all computers at once",
-  semantic_sequential: "Try the most relevant computer first",
-  random_sequential: "Try computers in a random order",
-  single_db: "Keep all documents on one computer"
+  broadcast: "Parallel Broadcast",
+  semantic_sequential: "Semantic Sequential",
+  random_sequential: "Random Sequential",
+  single_db: "Single Database"
 };
 const methodNotes = {
   broadcast: "Checks every search computer at the same time, then combines the results.",
@@ -18,23 +22,23 @@ const number = (value, digits=0) => new Intl.NumberFormat("en-US", {
 let latest = null, requestNumber = 0;
 
 function modeControls() {
-  const mode = $("mode").value;
+  const mode = selected("mode");
   const assumption = mode === "assumption", empirical = mode === "empirical";
-  const single = $("method").querySelector('[value="single_db"]');
+  const single = $("method-single_db");
   single.disabled = !empirical;
-  if (!empirical && $("method").value === "single_db") $("method").value = "broadcast";
+  if (!empirical && selected("method") === "single_db") choose("method", "broadcast");
   $("nodes").disabled = !assumption;
-  if (!assumption) $("nodes").value = $("method").value === "single_db" ? 1 : 3;
+  if (!assumption) $("nodes").value = selected("method") === "single_db" ? 1 : 3;
   $("threshold").disabled = empirical;
   $("top-k").disabled = empirical;
   if (empirical) { $("threshold").value = "0.70"; $("top-k").value = "3"; }
   $("assumption-fields").hidden = !assumption;
   $("assumption-fields").querySelectorAll("input").forEach(input => input.disabled = !assumption);
-  const semanticAssumption = assumption && $("method").value === "semantic_sequential";
+  const semanticAssumption = assumption && selected("method") === "semantic_sequential";
   $("owner-field").hidden = !semanticAssumption;
   $("owner-probability").disabled = !semanticAssumption;
   $("owner-probability").required = semanticAssumption;
-  $("method-note").textContent = methodNotes[$("method").value];
+  $("method-note").textContent = methodNotes[selected("method")];
   $("mode-note").textContent = empirical
     ? "Estimates based on our real tests with one or three search computers."
     : assumption
@@ -42,16 +46,16 @@ function modeControls() {
       : "Change which passages count as a match, using recorded results from three computers. No new document searches are performed.";
   $("nodes-note").textContent = assumption
     ? "One separate computer coordinates the search and is not counted here. Extra search computers are simulated, not physically tested."
-    : "To change the computer count, choose “Explore a different setup” above. One separate computer coordinates the search and is not counted here.";
+    : "To change the computer count, choose “Assumption Mode” above. One separate computer coordinates the search and is not counted here.";
   $("threshold-note").textContent = empirical
-    ? "0.70 is the tested match score. To adjust it, choose “Try different match settings”. This score is not answer accuracy."
+    ? "0.70 is the tested match score. To adjust it, choose “Trace Replay Mode”. This score is not answer accuracy."
     : "A higher score accepts fewer passages and may require checking more computers. It is not the chance of a correct answer.";
 }
 
 function configuration() {
-  const mode = $("mode").value;
+  const mode = selected("mode");
   const c = {
-    method: $("method").value, mode, nodes: Number($("nodes").value),
+    method: selected("method"), mode, nodes: Number($("nodes").value),
     threshold: Number($("threshold").value), top_k: Number($("top-k").value),
     draws: Number($("draws").value), seed: Number($("seed").value),
     include_generation: $("generation").checked
@@ -92,7 +96,7 @@ function render(result) {
   metric("latency",s.retrieval_ms.mean);
   metric("p95",s.retrieval_ms.p95);
   $("traffic-value").textContent = number(s.network_frame_bytes.mean/1000,1);
-  $("visits-value").textContent = number(s.visited_nodes.mean,2);
+  $("visits-value").textContent = count(s.visited_nodes.mean);
   $("generation-result").hidden = !c.include_generation;
   $("total-value").textContent = formatTime(s.end_to_end_ms.mean);
   const contacts = c.nodes === 1 ? "It contacts one search computer."
@@ -114,7 +118,7 @@ function render(result) {
     ["Search time", s.retrieval_ms, formatTime],
     ["Network data", s.network_frame_bytes, v=>number(v/1000,2)+" kB"],
     ["Message contents only", s.application_body_bytes, v=>number(v/1000,2)+" kB"],
-    ["Computers contacted", s.visited_nodes, v=>number(v,2)]
+    ["Computers contacted", s.visited_nodes, count]
   ];
   if (c.include_generation) rows.push(["Total time with AI writing", s.end_to_end_ms, formatTime]);
   $("distribution-body").replaceChildren(...rows.map(([label,stats,fmt])=>{
@@ -163,7 +167,7 @@ async function run(event) {
   $("form-error").hidden = true;
   $("run").disabled = true;
   $("run-label").textContent = "Estimating…";
-  $("run-icon").textContent = "…";
+
   $("results-panel").setAttribute("aria-busy","true");
   $("result-status").className = "result-status";
   $("result-status").textContent = "Estimating from recorded searches. No live searches are being sent.";
@@ -191,7 +195,7 @@ async function run(event) {
     if (token === requestNumber) {
       $("run").disabled = false;
       $("run-label").textContent = "Estimate results";
-      $("run-icon").textContent = "→";
+
       $("results-panel").setAttribute("aria-busy","false");
     }
   }
@@ -236,6 +240,11 @@ $("download").addEventListener("click",()=>{
 });
 $("download-json").addEventListener("click",()=>{
   if (latest) download(JSON.stringify(latest,null,2),"json","application/json");
+});
+$("guide-toggle").addEventListener("click", () => {
+  const open = $("guide-toggle").getAttribute("aria-expanded") !== "true";
+  $("guide-toggle").setAttribute("aria-expanded", String(open));
+  $("quick-guide").hidden = !open;
 });
 modeControls();
 run();

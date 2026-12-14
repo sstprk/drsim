@@ -29,5 +29,5 @@ not machine usernames or absolute home paths.
 The source owner authorized republication under MIT on 2026-11-08. Earlier local
 notes deliberately deferred this decision; those historical notes are retained
 under `docs/legacy/` and are not the current license statement. The current
-[LICENSE](LICENSE) governs the original software. External texts, dependencies
+[LICENSE](LICENSE.txt) governs the original software. External texts, dependencies
 and model weights retain their own terms, described in [data licensing](docs/DATA.md).

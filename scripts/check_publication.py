@@ -46,7 +46,7 @@ def main():
     release=json.loads((ROOT/'data-release.json').read_text())
     if len(release['sha256'])!=64 or release['raw_input_files']!=89:
         failures.append('Unexpected research release metadata')
-    for name in ['LICENSE','CITATION.cff','README.md','docs/LAB_SETUP.md','docs/REPRODUCIBILITY.md']:
+    for name in ['LICENSE.txt','CITATION.cff','README.md','docs/LAB_SETUP.md','docs/REPRODUCIBILITY.md']:
         if not (ROOT/name).is_file():failures.append('Required file missing: '+name)
     if failures:
         raise SystemExit('\n'.join(failures))

@@ -117,9 +117,9 @@ Changing the model/prefix/schema requires a new collection and re-ingestion.
 ## 5 Check out one version on every mini
 
 ```bash
-git clone https://github.com/sstprk/belleq-local.git
-cd belleq-local
-git checkout v0.2.0
+git clone https://github.com/sstprk/drsim.git
+cd drsim
+git checkout v0.3.0
 uv sync --frozen --no-dev --python /opt/homebrew/bin/python3.12
 # Select this machine's ID, mini-1 through mini-4.
 cp config/categorical/mini-2.json config/local.json

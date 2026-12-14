@@ -1,0 +1,32 @@
+{
+  "record_type": "archived_measured_api_exchange",
+  "case_id": "pg35-027",
+  "query_id": "8792f81d-ada2-40cb-b4aa-f05ec2329e84",
+  "recorded_at_utc": "2026-10-12T09:46:17.810956+00:00",
+  "endpoint": "POST /v1/answer",
+  "policy": "broadcast",
+  "scenario": "categorical",
+  "request": {
+    "query": "What action does the narrator describe as being performed to make the machine vanish into the future?",
+    "query_id": "8792f81d-ada2-40cb-b4aa-f05ec2329e84",
+    "mode": "broadcast",
+    "top_k": 3,
+    "per_node_k": 5,
+    "min_score": 0.7
+  },
+  "question": "What action does the narrator describe as being performed to make the machine vanish into the future?",
+  "answer": "The narrator describes the action of pressing the lever as being performed to make the machine vanish into the future. This is explicitly stated in the evidence provided:  \n\n\"[1] ... I am going to press the lever, and off the machine will go. It will vanish, pass into future Time, and disappear.\"  \n\nThus, the action is **pressing the lever**.  \n\n[n]",
+  "visited_nodes": [
+    "mini-2",
+    "mini-3",
+    "mini-4"
+  ],
+  "context_source": "pg35.txt",
+  "retrieval_ms": 317.54795799997737,
+  "generation_ms": 2716.499957999986,
+  "client_ms": 3040.6963750001523,
+  "http_status": 200,
+  "source_file": "simulator/data/raw/oct12/responses.jsonl",
+  "source_file_sha256": "73dfc0745db569149246e6da6644d7117fe319ba8d38a094eccca054ddf6e6b2",
+  "note": "Exact preserved question and model response, rendered from archived measurement data. No new live lab query."
+}

@@ -4,45 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Search Simulator</title>
+  <title>DRSim | Search Simulator</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><strong>Search Simulator</strong></div>
-    <span class="local"><span aria-hidden="true"></span> Research demo</span>
+    <div class="brand"><strong>DRSim</strong><span>Search Simulator</span></div>
+    <span class="local"><span aria-hidden="true"></span> Runs on your computer</span>
   </header>
   <main>
     <div class="intro">
-      <h1>Explore a document search setup.</h1>
+      <button type="button" class="secondary guide-button" id="guide-toggle" aria-expanded="false" aria-controls="quick-guide">Quick guide</button>
+      <h1>Explore a distributed document search.</h1>
       <p>Explore how searching documents across computers could affect waiting time and network traffic. Choose a setup, then select <strong>Estimate results</strong>.</p>
     </div>
+    <aside id="quick-guide" class="quick-guide" hidden aria-label="How to use DRSim">
+      <p><strong>Start with the evidence.</strong> (1) Empirical Mode reuses measurements; (2) Trace Replay Mode replays saved candidates; (3) Assumption Mode explores untested settings.</p>
+      <p><strong>Choose a search policy.</strong> The policy changes which computers are contacted and in what order.</p>
+      <p><strong>Read time and traffic together.</strong> p95 describes slower searches; it is not a first-token measurement.</p>
+    </aside>
     <div class="workspace">
       <section class="panel settings" aria-labelledby="settings-title">
         <div class="panel-heading"><h2 id="settings-title">Your setup</h2><button type="button" class="text-button" id="reset">Reset</button></div>
         <form id="scenario-form" novalidate>
-          <label for="mode">What would you like to explore?</label>
-          <select id="mode" name="mode" aria-describedby="mode-note">
-            <option value="empirical">Use the tested setup</option>
-            <option value="trace">Try different match settings</option>
-            <option value="assumption">Explore a different setup</option>
-          </select>
-          <p class="field-note" id="mode-note">Estimates based on our real tests with one or three search computers.</p>
-          <label for="method">How should computers be searched?</label>
-          <select id="method" name="method" aria-describedby="method-note">
-            <option value="broadcast">Search all computers at once</option>
-            <option value="semantic_sequential">Try the most relevant computer first</option>
-            <option value="random_sequential">Try computers in a random order</option>
-            <option value="single_db">Keep all documents on one computer</option>
-          </select>
-          <p class="field-note" id="method-note">Checks every search computer at the same time, then combines the results.</p>
+<fieldset id="mode" class="choice-group"><legend>What would you like to explore?</legend>
+<label class="choice" for="mode-empirical">
+    <input type="radio" id="mode-empirical" name="mode" value="empirical" checked>
+    <span class="choice-tag">(1)</span><span class="choice-copy"><strong>Empirical Mode</strong><small>Resample measured M2 queries.</small></span>
+  </label>
+<label class="choice" for="mode-trace">
+    <input type="radio" id="mode-trace" name="mode" value="trace">
+    <span class="choice-tag">(2)</span><span class="choice-copy"><strong>Trace Replay Mode</strong><small>Adjust matches using saved results.</small></span>
+  </label>
+<label class="choice" for="mode-assumption">
+    <input type="radio" id="mode-assumption" name="mode" value="assumption">
+    <span class="choice-tag">(3)</span><span class="choice-copy"><strong>Assumption Mode</strong><small>Try untested worker and network settings.</small></span>
+  </label>
+</fieldset>
+<p class="field-note selected-note" id="mode-note"></p>
+<fieldset id="method" class="choice-group"><legend>How should computers be searched?</legend>
+<label class="choice" for="method-semantic_sequential">
+    <input type="radio" id="method-semantic_sequential" name="method" value="semantic_sequential">
+    <span class="choice-tag">(a)</span><span class="choice-copy"><strong>Semantic Sequential</strong><small>Most relevant collection first.</small></span>
+  </label>
+<label class="choice" for="method-broadcast">
+    <input type="radio" id="method-broadcast" name="method" value="broadcast" checked>
+    <span class="choice-tag">(b)</span><span class="choice-copy"><strong>Parallel Broadcast</strong><small>Search all workers together.</small></span>
+  </label>
+<label class="choice" for="method-random_sequential">
+    <input type="radio" id="method-random_sequential" name="method" value="random_sequential">
+    <span class="choice-tag">(c)</span><span class="choice-copy"><strong>Random Sequential</strong><small>Try unvisited workers one at a time.</small></span>
+  </label>
+<label class="choice" for="method-single_db">
+    <input type="radio" id="method-single_db" name="method" value="single_db">
+    <span class="choice-tag">(d)</span><span class="choice-copy"><strong>Single Database</strong><small>All documents on one search worker.</small></span>
+  </label>
+</fieldset>
+<p class="field-note selected-note" id="method-note"></p>
           <div class="field-row">
             <div><label for="nodes">Search computers</label><input id="nodes" name="nodes" type="number" min="1" max="64" step="1" value="3" required disabled aria-describedby="nodes-note"></div>
             <div><label for="threshold">Match strictness</label><input id="threshold" name="threshold" type="number" min="0" max="1" step="0.01" value="0.70" required disabled aria-describedby="threshold-note"></div>
           </div>
-          <p class="field-note" id="nodes-note">To change the computer count, choose “Explore a different setup” above. One separate computer coordinates the search and is not counted here.</p>
-          <p class="field-note" id="threshold-note">A higher score accepts fewer text passages. This score is not the chance of a correct answer.</p>
+
+
+          <p class="compact-note">Worker count excludes mini-1. A match score is not answer accuracy.</p>
           <div id="owner-field" hidden>
             <label for="owner-probability">Chance of choosing the right computer first <span class="label-unit">%</span></label>
             <input id="owner-probability" type="number" min="0" max="100" step="1" value="57" aria-describedby="owner-note">
@@ -50,11 +76,12 @@
           </div>
           <label class="check-label" for="generation"><input id="generation" type="checkbox"><span>Include time for AI to write an answer</span></label>
           <p class="field-note generation-note">Adds estimated writing time; no answer text is generated.</p>
-          <button type="submit" class="primary" id="run"><span id="run-label">Estimate results</span><span id="run-icon" aria-hidden="true">→</span></button>
+          <button type="submit" class="primary" id="run"><span id="run-label">Estimate results</span></button>
           <p class="form-error" id="form-error" role="alert" hidden></p>
           <details id="advanced">
             <summary>Optional settings <span aria-hidden="true">+</span></summary>
             <div class="advanced-fields">
+<p class="field-note" id="nodes-note">To change the computer count, choose “Assumption Mode” above. One separate computer coordinates the search and is not counted here.</p><p class="field-note" id="threshold-note">A higher score accepts fewer text passages. This score is not the chance of a correct answer.</p>
               <label for="top-k">Matching passages to collect</label><input id="top-k" type="number" min="1" max="5" step="1" value="3" required disabled aria-describedby="top-k-note">
               <p class="field-note" id="top-k-note">With a one-at-a-time search, stop after this many different passages meet the match score, or after checking every computer. Matching does not guarantee a correct answer.</p>
               <label for="draws">Simulation repetitions</label><input id="draws" type="number" min="100" max="20000" step="100" value="10000" required aria-describedby="draws-note">
@@ -77,13 +104,13 @@
       </section>
       <section class="panel results" aria-labelledby="results-title" aria-busy="false" id="results-panel">
         <div class="panel-heading"><h2 id="results-title">Estimated results</h2><span class="badge" id="evidence-badge">Preparing estimate</span></div>
-        <div class="result-heading"><h3 id="result-title">Search all computers at once</h3><p id="result-subtitle">3 search computers · match score 0.70 · collect 3 passages</p></div>
+        <div class="result-heading"><h3 id="result-title">Parallel Broadcast</h3><p id="result-subtitle">3 search computers · match score 0.70 · collect 3 passages</p></div>
         <p id="result-status" class="result-status" role="status" aria-live="polite">Preparing your first estimate…</p>
         <div class="metrics" id="metrics">
           <article class="metric"><p>Average search time</p><div><strong id="latency-value">—</strong><span id="latency-unit">ms</span></div><small>Time to find and combine source passages</small></article>
           <article class="metric"><p>Data transferred per search</p><div><strong id="traffic-value">—</strong><span id="traffic-unit">kB</span></div><small>Includes search requests and replies</small></article>
-          <article class="metric"><p>Time for 95% of searches</p><div><strong id="p95-value">—</strong><span id="p95-unit">ms</span></div><small>5% of simulated searches take longer</small></article>
-          <article class="metric"><p>Computers contacted</p><div><strong id="visits-value">—</strong><span>on average</span></div><small>Fewer contacts can mean less network traffic</small></article>
+          <article class="metric"><p>95th-percentile search time (p95)</p><div><strong id="p95-value">—</strong><span id="p95-unit">ms</span></div><small>95% finish within this search time. This is not TTFT.</small></article>
+          <article class="metric"><p>Average computers contacted</p><div><strong id="visits-value">—</strong><span>on average</span></div><small>Fewer contacts can mean less network traffic</small></article>
         </div>
         <p class="takeaway" id="takeaway">Your estimate will appear here.</p>
         <div class="generation-result" id="generation-result" hidden><span>Total time, including AI writing</span><strong id="total-value">—</strong></div>
@@ -96,16 +123,17 @@
             <div><dt>Average</dt><dd>The total across simulated searches divided by their number.</dd></div>
             <div><dt>Middle value (median)</dt><dd>Half of searches have a lower value and half have a higher one.</dd></div>
             <div><dt>95th percentile (p95)</dt><dd>95% of simulated searches finish within this time or transfer no more than this amount. It is not a confidence or accuracy score.</dd></div>
+            <div><dt>Time to first token (TTFT)</dt><dd>Not measured in these records. TTFT needs the arrival time of the first generated token; the recorded answer API was non-streaming.</dd></div>
             <div><dt>Passage</dt><dd>A short section of a source document that may help answer a question.</dd></div>
             <div><dt>ms / kB</dt><dd>1,000 ms = 1 second. 1 kB = 1,000 bytes of transferred data.</dd></div>
           </dl>
           <p id="failure-note" class="field-note"></p>
           <button type="button" class="text-button technical-download" id="download-json" disabled>Download full technical results (.json)</button>
         </details>
-        <p class="result-footnote">Download results to keep a copy; this hosted demo does not permanently store runs. These are estimates across many searches, not a promise for one question. Traffic includes recorded requests and replies, but excludes some physical network overhead. This version models one search at a time.</p>
+        <p class="result-footnote">These are estimates across many searches, not a promise for one question. Traffic includes recorded requests and replies, but excludes some physical network overhead. This version models one search at a time.</p>
       </section>
     </div>
-    <footer><span>Reference data: Apple M2 · 8 GB memory · 12 books · 16,421 passages</span><span>Simulation only · Model v0.1</span></footer>
+    <footer><a href="/recorded-example.html">View a recorded question and answer</a><span>Reference data: Apple M2 · 8 GB memory · 12 books · 16,421 passages</span><span>Runs locally · Model v0.1</span></footer>
   </main>
 </body>
 </html>

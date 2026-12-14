@@ -1,3 +1,19 @@
+# v0.3.0 - DRSim citation and paper interface release
+
+DRSim combines the application-level distributed retrieval lab and the frozen
+empirical simulator. This release adds the reviewed compact interface and
+archived measured question/answer view, updates the project/citation naming,
+and uses the explicit `LICENSE.txt` filename for the unchanged MIT license.
+
+The citation metadata lists the five authors in the confirmed order. Internal
+Python module names remain compatible with the documented commands. The
+research data archive is still the checksummed v0.2.0 asset referenced by
+`data-release.json`; no model parameters or numerical observations are changed.
+
+See [Zenodo archiving](docs/ZENODO.md) for DOI/version citation. This release
+does not claim new hardware experiments, paper acceptance, or accuracy at
+unmeasured worker counts.
+
 # v0.2.0 research software and data release
 
 Belleq Local now includes the actual application-level distributed retrieval

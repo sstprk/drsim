@@ -2,16 +2,16 @@
 
 There are three separate tasks: running the frozen simulator, rebuilding the
 recorded analysis and collecting new physical measurements. None substitutes for
-the others. The repository release is v0.2.0; the calibrated model remains v0.1.0.
+the others. The repository release is v0.3.0; the calibrated model remains v0.1.0.
 
 ## 1 Freeze the software and install
 
 Use a separate clone for regeneration because training writes derived files:
 
 ```bash
-git clone https://github.com/sstprk/belleq-local.git belleq-reproduction
-cd belleq-reproduction
-git checkout v0.2.0
+git clone https://github.com/sstprk/drsim.git drsim-reproduction
+cd drsim-reproduction
+git checkout v0.3.0
 git rev-parse HEAD
 python3.12 scripts/fetch_research_data.py
 cd simulator

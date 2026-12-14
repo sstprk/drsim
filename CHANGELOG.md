@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.0 - 2026-12-14
+
+- Adopt DRSim project/citation naming and the renamed GitHub repository URL.
+- Rename the unchanged MIT license to `LICENSE.txt` and update links/checks.
+- Record the five confirmed authors in `CITATION.cff` for archival citation.
+- Include the reviewed compact UI, named evidence modes and retrieval policies,
+  and the archived measured question/answer viewer.
+- Preserve the frozen model and original research input archive; this release
+  adds no physical experiments or validation of unseen worker counts.
+
 ## v0.2.0 — 2026-11-08
 
 - Combine the measured lab service, empirical simulator and web demo without
@@ -15,5 +25,5 @@
 - Add a portable dataset fetcher and parameterized runner for future measurements.
   This release adds no new physical experiment or validation of unseen scales.
 
-The bundle release is v0.2.0. Archived lab runtime metadata remains v0.1.0;
+The bundle release is v0.3.0. Archived lab runtime metadata remains v0.1.0;
 simulator interface metadata is v0.3.0 and its calibrated model is v0.1.0.

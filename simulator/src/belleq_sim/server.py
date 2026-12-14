@@ -1,6 +1,7 @@
 """Local interface and HTTP backend; no external services required."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+from urllib.parse import urlsplit
 from datetime import datetime, timezone
 from uuid import uuid4
 from .common import ROOT, write_json, csv_write, event
@@ -15,19 +16,24 @@ def serve(port=8010):
             self.send_response(status);self.send_header('Content-Type','application/json; charset=utf-8')
             self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(data)
         def do_GET(self):
+            path = urlsplit(self.path).path
             assets={'/':('index.html','text/html; charset=utf-8'),
                     '/index.html':('index.html','text/html; charset=utf-8'),
                     '/style.css':('style.css','text/css; charset=utf-8'),
-                    '/app.js':('app.js','text/javascript; charset=utf-8')}
-            if self.path in assets:
-                name,mime=assets[self.path];data=(ROOT/'web'/name).read_bytes()
+                    '/app.js':('app.js','text/javascript; charset=utf-8'),
+                    '/recorded-example.html':('recorded-example.html','text/html; charset=utf-8'),
+                    '/recorded-example.css':('recorded-example.css','text/css; charset=utf-8'),
+                    '/recorded-example.js':('recorded-example.js','text/javascript; charset=utf-8'),
+                    '/recorded-example.json':('recorded-example.json','application/json; charset=utf-8')}
+            if path in assets:
+                name,mime=assets[path];data=(ROOT/'web'/name).read_bytes()
                 self.send_response(200);self.send_header('Content-Type',mime)
                 self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store')
                 self.send_header('X-Content-Type-Options','nosniff')
                 self.send_header('Content-Security-Policy',"default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
                 self.end_headers();self.wfile.write(data)
-            elif self.path=='/health':self.reply(200,dict(status='ok',version=__version__))
-            elif self.path=='/v1/model':self.reply(200,artifacts['model_card'])
+            elif path=='/health':self.reply(200,dict(status='ok',version=__version__))
+            elif path=='/v1/model':self.reply(200,artifacts['model_card'])
             else:self.reply(404,dict(error='Unknown endpoint'))
         def do_POST(self):
             try:

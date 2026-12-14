@@ -4,7 +4,7 @@
 measurement and empirical simulation.**
 
 [![Tests](https://github.com/sstprk/drsim/actions/workflows/ci.yml/badge.svg)](https://github.com/sstprk/drsim/actions/workflows/ci.yml)
-[![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.txt)
 
 DRSim searches independent document collections over HTTP, combines the
 retrieved passages and optionally asks a local Qwen model to answer from them.
@@ -43,7 +43,7 @@ works offline. Commands below are for macOS/Linux and run from a source checkout
 ```bash
 git clone https://github.com/sstprk/drsim.git
 cd drsim
-git checkout v0.2.0
+git checkout v0.3.0
 cd simulator
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock
@@ -62,11 +62,11 @@ samples recorded durations; it does not call an LLM or generate a new answer.
 
 The UI offers three evidence levels:
 
-- **Measured settings / `empirical`:** joint resampling of real query-policy
+- **Empirical Mode / `empirical`:** joint resampling of real query-policy
   records at the native one-worker or three-worker configuration.
-- **Recorded candidates / `trace`:** replay of the saved five candidates per
+- **Trace Replay Mode / `trace`:** replay of the saved five candidates per
   worker with a different threshold or stopping rule. No new vector search.
-- **Different setup / `assumption`:** explicit hypothetical worker-count and
+- **Assumption Mode / `assumption`:** explicit hypothetical worker-count and
   cost settings. Unseen scales, larger corpora, queues and saturation are not
   validated. This mode deliberately does not predict retrieval quality.
 
@@ -137,7 +137,7 @@ brew install python@3.12 uv colima docker docker-compose
 colima start --cpu 2 --memory 2 --disk 20
 git clone https://github.com/sstprk/drsim.git
 cd drsim
-git checkout v0.2.0
+git checkout v0.3.0
 uv sync --frozen --no-dev --python /opt/homebrew/bin/python3.12
 # Replace mini-2 with this computer's ID.
 cp config/categorical/mini-2.json config/local.json
@@ -228,17 +228,18 @@ CITATION.cff           Software citation metadata
 
 ## Citation license and journal use
 
-Use the **v0.2.0 release and its exact commit**, rather than a moving `main`
+Use the **v0.3.0 release and its exact commit**, rather than a moving `main`
 branch, in an article's code-availability statement. GitHub exposes the metadata
-in [CITATION.cff](CITATION.cff). The report and all five PNG/PDF figures are in
+in [CITATION.cff](CITATION.cff). The historical research report and its five PNG/PDF figures are in
 [the research report directory](simulator/paper_report_20261022/README.txt).
 
 No journal acceptance, paper DOI or archival DOI is claimed. For a durable DOI,
-archive the release with a suitable repository such as Zenodo, verify the author
-list, then add the assigned DOI to the citation metadata. GitHub release URLs
+archive the release with Zenodo using the author metadata in CITATION.cff, then
+add the assigned DOI to the citation metadata. See [archiving and citation](docs/ZENODO.md). GitHub release URLs
 identify a version but are not DOI registrations.
 
-The software is [MIT licensed](LICENSE), with Belleq origin documented in
+The software is [MIT licensed](LICENSE.txt). `LICENSE.txt` is a plain-text file;
+its MIT terms and original copyright notice are preserved. Belleq origin is documented in
 [PROVENANCE.md](PROVENANCE.md). Models, external libraries, original novels and
 third-party materials retain their own terms; see [data and licenses](docs/DATA.md).
 Read [security](SECURITY.md) before exposing a lab endpoint outside its isolated LAN.

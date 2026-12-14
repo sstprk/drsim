@@ -1,18 +1,28 @@
 cff-version: 1.2.0
-message: "Please cite the versioned software release and the accompanying research data when using this repository."
+message: "Please cite this versioned DRSim software release and the accompanying research data."
 type: software
-title: "Belleq Local distributed retrieval laboratory and empirical simulator"
+title: "DRSim: An Empirically Calibrated Monte Carlo Simulator for Capacity Planning in Distributed Retrieval Systems"
 authors:
-  - name: "Belleq Local contributors"
-version: 0.2.0
-date-released: 2026-11-08
+  - family-names: "Toprak"
+    given-names: "Salih"
+  - family-names: "Erel-Özçevik"
+    given-names: "Müge"
+  - family-names: "Tekçe"
+    given-names: "Ferdi"
+  - family-names: "Kadıoğlu"
+    given-names: "Tevfik"
+  - family-names: "Aldırmaz Çolak"
+    given-names: "Sultan"
+version: 0.3.0
+date-released: 2026-12-14
 license: MIT
-repository-code: "https://github.com/sstprk/belleq-local"
-url: "https://github.com/sstprk/belleq-local/releases/tag/v0.2.0"
+repository-code: "https://github.com/sstprk/drsim"
+url: "https://github.com/sstprk/drsim/releases/tag/v0.3.0"
 abstract: >-
   Application-level distributed retrieval with independent Qdrant databases,
   HTTP routing and aggregation, per-query evaluation and captured-network
-  measurements, plus an empirical Monte Carlo simulator and a local web interface.
+  measurements, plus an empirically calibrated Monte Carlo simulator and a
+  local web interface with explicit empirical, trace replay and assumption modes.
 keywords:
   - distributed retrieval
   - retrieval augmented generation
