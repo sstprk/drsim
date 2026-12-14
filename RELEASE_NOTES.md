@@ -10,7 +10,8 @@ Python module names remain compatible with the documented commands. The
 research data archive is still the checksummed v0.2.0 asset referenced by
 `data-release.json`; no model parameters or numerical observations are changed.
 
-See [Zenodo archiving](docs/ZENODO.md) for DOI/version citation. This release
+The versioned software is archived as [10.5281/zenodo.25183267](https://doi.org/10.5281/zenodo.25183267).
+See [Zenodo archiving](docs/ZENODO.md) for exact-version citation. This release
 does not claim new hardware experiments, paper acceptance, or accuracy at
 unmeasured worker counts.
 

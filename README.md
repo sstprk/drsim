@@ -5,6 +5,7 @@ measurement and empirical simulation.**
 
 [![Tests](https://github.com/sstprk/drsim/actions/workflows/ci.yml/badge.svg)](https://github.com/sstprk/drsim/actions/workflows/ci.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.txt)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25183267.svg)](https://doi.org/10.5281/zenodo.25183267)
 
 DRSim searches independent document collections over HTTP, combines the
 retrieved passages and optionally asks a local Qwen model to answer from them.
@@ -233,10 +234,14 @@ branch, in an article's code-availability statement. GitHub exposes the metadata
 in [CITATION.cff](CITATION.cff). The historical research report and its five PNG/PDF figures are in
 [the research report directory](simulator/paper_report_20261022/README.txt).
 
-No journal acceptance, paper DOI or archival DOI is claimed. For a durable DOI,
-archive the release with Zenodo using the author metadata in CITATION.cff, then
-add the assigned DOI to the citation metadata. See [archiving and citation](docs/ZENODO.md). GitHub release URLs
-identify a version but are not DOI registrations.
+The **v0.3.0 software archive DOI** is [10.5281/zenodo.25183267](https://doi.org/10.5281/zenodo.25183267).
+Zenodo preserves the exact release source at commit
+`34a0f4b68040889137d3b84fc48b2be455e8cf64` under MIT with the five authors listed in
+[CITATION.cff](CITATION.cff). Cite this version DOI for results obtained with
+this release. The [concept DOI](https://doi.org/10.5281/zenodo.25183266) identifies the
+software's version family. See [archiving and citation](docs/ZENODO.md).
+This software DOI is not a paper DOI or a separate dataset DOI; no journal
+acceptance is claimed.
 
 The software is [MIT licensed](LICENSE.txt). `LICENSE.txt` is a plain-text file;
 its MIT terms and original copyright notice are preserved. Belleq origin is documented in

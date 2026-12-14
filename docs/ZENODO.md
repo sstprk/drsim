@@ -5,6 +5,21 @@ The filename changed from LICENSE; the license text and original copyright
 notice are unchanged. External models, libraries and book texts retain their
 own terms, as explained in [data and licensing](DATA.md).
 
+## Published archive
+
+- Version: **v0.3.0**, published 14 December 2026.
+- Version DOI: [10.5281/zenodo.25183267](https://doi.org/10.5281/zenodo.25183267). Use this for the paper's code availability statement.
+- Concept DOI: [10.5281/zenodo.25183266](https://doi.org/10.5281/zenodo.25183266). This identifies the version family.
+- Record: [Zenodo record 25183267](https://zenodo.org/records/25183267).
+- Release commit: `34a0f4b68040889137d3b84fc48b2be455e8cf64`.
+- Archive: `sstprk/drsim-v0.3.0.zip` (4,292,560 bytes).
+- SHA-256: `ad5f68e9a725b56aef7ca5b35727ccd4c27a2d46977cc158f774d4b3317fb15e`.
+
+The published archive's checksum was verified and all 216
+file contents were compared with the Git tag. The five creators, version and MIT
+license were verified in the public record. DOI links were added to the moving
+main branch after archival; the archived release tag was not rewritten.
+
 ## Software metadata
 
 [CITATION.cff](../CITATION.cff) specifies the release title, MIT license, version
